@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Autotrader Car Info Copier",
+  "version": "1.1",
+  "author": "Made by indigo.spot (me@indigonolan.com)",
+  "description": "View a summary of any car listing on Autotrader. Copy all details to clipboard with one click, or save cars to custom lists for batch copying later.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "autotrader-copier@example.com"
+    }
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "*://www.autotrader.co.uk/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://www.autotrader.co.uk/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
